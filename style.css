@@ -1,0 +1,145 @@
+:root {
+    --bg-main: #000000;
+    --bg-card: #111111;
+    --primary-blue: #a8d8ff;
+    --secondary-blue: #6bbcff;
+    --text-light: #f0f8ff;
+    --text-muted: #cccccc;
+    --spacing: 1rem;
+}
+
+/* ===========================
+   GLOBAL STYLES
+=========================== */
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-light);
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: #0f0f0f;
+}
+
+h1 {
+    color: var(--primary-blue);
+}
+
+/* ===========================
+   CONTROLS
+=========================== */
+
+.controls {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    justify-content: center;
+}
+
+select {
+    padding: 0.5rem;
+    background: var(--bg-card);
+    color: var(--text-light);
+    border: 1px solid var(--primary-blue);
+}
+
+/* ===========================
+   PRODUCT GRID
+=========================== */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    padding: 2rem;
+}
+
+/* ===========================
+   PRODUCT CARD
+=========================== */
+
+.product-card {
+    background: var(--bg-card);
+    padding: 1rem;
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 0 15px var(--secondary-blue);
+}
+
+.product-card img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.price {
+    color: var(--secondary-blue);
+    font-weight: bold;
+}
+
+.rating {
+    color: gold;
+}
+
+button {
+    background: var(--primary-blue);
+    border: none;
+    padding: 0.7rem;
+    width: 100%;
+    margin-top: 0.5rem;
+    cursor: pointer;
+    transition:background 0.3s ease;
+}
+
+button:hover {
+    background: var(--secondary-blue);
+}
+
+/* ===========================
+   CART SIDEBAR
+=========================== */
+
+.cart-sidebar {
+    position: fixed;
+    right: -300px;
+    top: 0;
+    width: 250px;
+    height: 100%;
+    background: #0f0f0f;
+    padding: 1rem;
+    transition: right 0.3s ease;
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+    }
+}
+
+/* ===========================
+   PRINT STYLESHEET
+=========================== */
+
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+
+    button, .controls, .cart-sidebar {
+        display: none;
+    }
+}
